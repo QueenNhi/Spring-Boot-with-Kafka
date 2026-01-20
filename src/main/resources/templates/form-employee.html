@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Form Nhân Viên</title></head>
+<body>
+<h2>NHẬP THÔNG TIN</h2>
+<form th:action="@{/save-employee}" th:object="${employee}" method="post">
+
+    <input type="hidden" th:field="*{id}" />
+
+    <p>Tên: <input type="text" th:field="*{name}"/>
+        <span style="color:red" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+    </p>
+    <p>Lương: <input type="number" th:field="*{salary}"/>
+        <span style="color:red" th:if="${#fields.hasErrors('salary')}" th:errors="*{salary}"></span>
+    </p>
+    <p>Phòng ban:
+        <select th:field="*{department}">
+            <option value="IT">CNTT</option>
+            <option value="HR">Nhân sự</option>
+        </select>
+    </p>
+    <button type="submit">LƯU LẠI</button>
+</form>
+</body>
+</html>
